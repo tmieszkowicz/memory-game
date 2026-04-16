@@ -27,6 +27,7 @@ function App() {
   const [matchedCards, setMatchedCards] = useState<number[]>([]);
   const [score, setScore] = useState<number>(0);
   const [moves, setMoves] = useState<number>(0);
+  const [isLocked, setIsLocked] = useState<boolean>(false);
 
   const initializeGame = () => {
     // shuffle the cards
@@ -52,7 +53,12 @@ function App() {
 
   const handleCardClick = (card: Card) => {
     //dont allow clicking if card is flipped or matched
-    if (card.isFlipped || card.isMatched) {
+    if (
+      card.isFlipped ||
+      card.isMatched ||
+      isLocked ||
+      flippedCards.length == 2
+    ) {
       return;
     }
 
@@ -72,6 +78,7 @@ function App() {
 
     //check for match
     if (flippedCards.length === 1) {
+      setIsLocked(true);
       const firstCard = cards[flippedCards[0].id];
 
       if (firstCard.value === card.value) {
@@ -89,6 +96,7 @@ function App() {
             }),
           );
           setFlippedCards([]);
+          setIsLocked(false);
         }, 500);
       } else {
         //flip cards 1 & 2
@@ -107,6 +115,7 @@ function App() {
           setCards(flippedBackCards);
 
           setFlippedCards([]);
+          setIsLocked(false);
         }, 1000);
       }
 
