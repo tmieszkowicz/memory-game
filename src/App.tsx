@@ -25,6 +25,8 @@ function App() {
   const [cards, setCards] = useState<Card[]>([]);
   const [flippedCards, setFlippedCards] = useState<Card[]>([]);
   const [matchedCards, setMatchedCards] = useState<number[]>([]);
+  const [score, setScore] = useState<number>(0);
+  const [moves, setMoves] = useState<number>(0);
 
   const initializeGame = () => {
     // shuffle the cards
@@ -70,6 +72,7 @@ function App() {
       if (firstCard.value === card.value) {
         setTimeout(() => {
           setMatchedCards((prev) => [...prev, firstCard.id, card.id]);
+          setScore((prev) => prev + 1);
 
           setCards((prev) =>
             prev.map((c) => {
@@ -101,12 +104,14 @@ function App() {
           setFlippedCards([]);
         }, 1000);
       }
+
+      setMoves((prev) => prev + 1);
     }
   };
 
   return (
     <div className="app">
-      <GameHeader score={3} moves={10} />
+      <GameHeader score={score} moves={moves} />
 
       <div className="cards-grid">
         {cards.map((card) => (
