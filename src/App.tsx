@@ -29,10 +29,21 @@ function App() {
   const [moves, setMoves] = useState<number>(0);
   const [isLocked, setIsLocked] = useState<boolean>(false);
 
+  const shuffleArray = (array: string[]) => {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled;
+  };
+
   const initializeGame = () => {
     // shuffle the cards
+    const shuffled = shuffleArray(cardValues);
 
-    const finalCards: Card[] = cardValues.map((value, id) => ({
+    const finalCards: Card[] = shuffled.map((value, id) => ({
       id: id,
       value: value,
       isFlipped: false,
