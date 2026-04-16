@@ -24,6 +24,7 @@ const cardValues: string[] = [
 function App() {
   const [cards, setCards] = useState<Card[]>([]);
   const [flippedCards, setFlippedCards] = useState<Card[]>([]);
+  const [matchedCards, setMatchedCards] = useState<number[]>([]);
 
   const initializeGame = () => {
     // shuffle the cards
@@ -67,7 +68,20 @@ function App() {
       const firstCard = cards[flippedCards[0].id];
 
       if (firstCard.value === card.value) {
-        alert("MATCH");
+        setTimeout(() => {
+          setMatchedCards((prev) => [...prev, firstCard.id, card.id]);
+
+          setCards((prev) =>
+            prev.map((c) => {
+              if (c.id == card.id || c.id === firstCard.id) {
+                return { ...c, isMatched: true };
+              } else {
+                return c;
+              }
+            }),
+          );
+          setFlippedCards([]);
+        }, 500);
       } else {
         //flip cards 1 & 2
         setTimeout(() => {
